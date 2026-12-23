@@ -4,9 +4,9 @@
 
 **Goal:** Prove that a branded Nexus QR pass can be generated on Vercel and scanned by a real phone.
 
-**Architecture:** One Next.js app. `src/lib/qr/style.ts` holds the brand style and is shared by the server (email) and, later, the browser (student dashboard). The server renderer supplies the `jsdom` and `nodeCanvas` options missing from the PRD sample.
+**Architecture:** One Next.js app. `src/lib/qr/style.ts` holds the brand style and is shared by the server (email) and, later, the browser (student dashboard). The server renderer supplies the DOM and `nodeCanvas` options missing from the PRD sample. `jsdom` fails to load on Vercel (`ERR_REQUIRE_ESM`), so `@xmldom/xmldom` builds the SVG instead, with byte-identical output.
 
-**Tech Stack:** Next.js 16, TypeScript, Tailwind, Vitest, qr-code-styling 1.9.2, canvas, jsdom, jsqr (tests only).
+**Tech Stack:** Next.js 16, TypeScript, Tailwind, Vitest, qr-code-styling 1.9.2, canvas, @xmldom/xmldom, jsqr (tests only).
 
 **Spec:** `docs/superpowers/specs/2026-12-23-event-qr-attendance-design.md`
 

@@ -1,7 +1,8 @@
 import { createCanvas, loadImage } from "canvas";
 import jsQR from "jsqr";
 import { describe, expect, it } from "vitest";
-import { renderPassPng } from "./render-server";
+import { createPassQr, renderPassPng } from "./render-server";
+import { LOGO_PATH } from "./logo";
 import { passStyle } from "./style";
 
 const TOKEN_A = "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d";
@@ -44,6 +45,13 @@ describe("renderPassPng", () => {
       if (data[i] === 0x0a && data[i + 1] === 0x2c && data[i + 2] === 0x52) navy++;
     }
     expect(navy / (120 * 120)).toBeGreaterThan(0.4);
+  });
+
+  // Linux canvas silently drops embedded images, so on Vercel the logo vanished. macOS shows them.
+  it("draws the logo as a shape, not an embedded image", async () => {
+    const svg = String(await createPassQr(TOKEN_A).getRawData("svg"));
+    expect(svg).not.toContain("<image");
+    expect(svg).toContain(LOGO_PATH);
   });
 
   it.each(["", "not-a-uuid", "9b1deb4d-3b7d-1bad-9bdd-2b0d7b3dcb6d", `${TOKEN_A} `])(
