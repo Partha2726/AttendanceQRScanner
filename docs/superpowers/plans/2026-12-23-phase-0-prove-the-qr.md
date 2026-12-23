@@ -50,8 +50,8 @@
 
 - [x] `GET /api/qr-check` returns a PNG for the PRD's sample token, never a caller-supplied one
 - [x] Works under `npm run build && npm start`
-- [ ] Deploy to Vercel; the downloaded PNG decodes; a real phone scans it
-- [ ] If `canvas` fails on Vercel, use the fallback in the spec
+- [x] Deploy to Vercel; the downloaded PNG decodes; a real phone scans it
+- [x] Fallback not needed: `canvas` works on Vercel
 
 ### Task 4: Impeccable
 

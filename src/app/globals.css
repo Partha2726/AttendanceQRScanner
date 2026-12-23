@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-*: initial;
+  --color-void: #05080d;
+  --color-panel: #0a0f18;
+  --color-raised: #101722;
+  --color-active: #141b29;
+  --color-frost: #dce8f5;
+  --color-haze: #7d8fa6;
+  --color-signal: #60a5fa;
+  --color-signal-ink: #040c14;
+  --color-amber: #fbbf24;
+  --color-alert: #f87171;
+  --color-hairline: #93c5fd24;
+  --color-control: #93c5fd80;
+  --color-go: #4ade80;
+  --color-go-ink: #03150a;
+  --color-stop: #b91c1c;
+  --color-white: #ffffff;
+  --color-pass-navy: #001220;
+
+  --font-display: var(--font-space-grotesk), var(--font-geist), sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.35;
+  --text-data: 0.875rem;
+  --text-data--line-height: 1.45;
+  --text-title: 1.125rem;
+  --text-title--line-height: 1.5;
+  --text-headline: 1.875rem;
+  --text-headline--line-height: 1.2;
+  --text-display: 3rem;
+  --text-display--line-height: 1;
+
+  --radius-*: initial;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-full: 9999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html { color-scheme: dark; background: var(--color-void); color: var(--color-frost); font-family: var(--font-sans); accent-color: var(--color-signal); }
+  body { min-height: 100dvh; }
+  ::selection { background: var(--color-signal); color: var(--color-signal-ink); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; }
+  h1 { font-size: var(--text-headline); line-height: 1.2; letter-spacing: -0.025em; }
+  h2 { font-size: var(--text-title); line-height: 1.5; }
+  p { text-wrap: pretty; }
+  button:not(:disabled), summary, select, label:has(input[type="checkbox"]) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(2 4 8 / 0.8); }
+  input::placeholder, textarea::placeholder { color: var(--color-haze); opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/*
+ * html5-qrcode reads a copy of the video at the size it's displayed, and assumes the whole frame is visible.
+ * Cropping or stretching the video itself (object-fit, a fixed height) distorts that copy and passes stop
+ * scanning. So the video keeps its own shape here, and the scanner screen scales #viewfinder to fill.
+ */
+#viewfinder { position: absolute !important; left: 50%; top: 50%; width: 640px; border: 0 !important; transform: translate(-50%, -50%) scale(var(--fill, 1)); }
+#viewfinder video { width: 640px !important; height: auto !important; }

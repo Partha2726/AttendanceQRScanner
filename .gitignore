@@ -64,3 +64,11 @@ next-env.d.ts
 
 # browser automation output
 .playwright-mcp/
+
+# Supabase command-line tool
+supabase/.temp
+supabase/.branches
+
+# Browser tests
+/test-results
+/playwright-report
