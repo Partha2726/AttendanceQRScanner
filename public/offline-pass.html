@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080d">
+<title>Your pass (offline) | Nexus Attendance</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #05080d; color: #dce8f5; font: 16px/1.5 ui-sans-serif, system-ui, sans-serif; }
+  main { max-width: 28rem; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.875rem; line-height: 1.2; margin: 0 0 4px; }
+  p { margin: 0 0 16px; }
+  .quiet { color: #7d8fa6; }
+  section { background: #fff; color: #001220; border-radius: 4px; padding: 16px; margin: 24px 0; text-align: center; }
+  img { display: block; width: 100%; height: auto; }
+  h2 { font-size: 1.875rem; line-height: 1.2; margin: 8px 0 4px; overflow-wrap: anywhere; }
+  section p { margin: 0 0 8px; font-family: ui-monospace, monospace; }
+  button { font: bold 0.875rem ui-monospace, monospace; min-height: 48px; padding: 0 24px; border: 1px solid #93c5fd80; border-radius: 2px; background: #0a0f18; color: #60a5fa; }
+  button:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Your pass</h1>
+  <p id="note" class="quiet">You're offline, but your saved pass still works.</p>
+  <div id="passes"></div>
+  <button type="button" onclick="location.reload()">Try to reconnect</button>
+</main>
+<script>
+  let shown = 0;
+  try {
+    for (const pass of JSON.parse(localStorage.getItem("nexus_passes") || "[]")) {
+      const image = localStorage.getItem("qr_" + pass.regNumber);
+      if (!image) continue;
+      const card = document.createElement("section");
+      const picture = Object.assign(document.createElement("img"), { src: image, width: 600, height: 600, alt: "QR pass for " + pass.name });
+      const name = Object.assign(document.createElement("h2"), { textContent: pass.name });
+      const reg = Object.assign(document.createElement("p"), { textContent: pass.regNumber });
+      card.append(picture, name, reg);
+      document.getElementById("passes").append(card);
+      if (pass.event) document.getElementById("title").textContent = pass.event;
+      shown += 1;
+    }
+  } catch {}
+  if (!shown) document.getElementById("note").textContent = "You're offline and there's no pass saved on this phone. Use the pass in your email, or tell the desk your registration number.";
+  addEventListener("online", () => location.reload());
+</script>
+</body>
+</html>
